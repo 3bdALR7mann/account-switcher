@@ -1,0 +1,103 @@
+/* Names, text styles and sizes follow Apple's guidelines for macOS. */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f2f2f7, #1c1c1e);
+  --cell: light-dark(#fff, #2c2c2e);
+  --label: light-dark(#000, #fff);
+  --label-2: light-dark(rgb(60 60 67 / 73%), rgb(235 235 245 / 64%));
+  --separator: light-dark(rgb(60 60 67 / 29%), rgb(235 235 245 / 18%));
+  --fill: light-dark(rgb(120 120 128 / 20%), rgb(120 120 128 / 26%));
+  --fill-2: light-dark(rgb(120 120 128 / 12%), rgb(120 120 128 / 18%));
+  --accent: light-dark(#007aff, #0a84ff);
+  --accent-fill: light-dark(#0071ec, #0974df);
+  --accent-text: light-dark(#0062ce, #5cb0ff);
+  --red-text: light-dark(#c5221a, #ff7a70);
+  --check: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8.8 6.4 12.4 13 4'/></svg>");
+  --plus: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><path d='M8 3v10M3 8h10'/></svg>");
+  --back: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 3l5 5-5 5'/></svg>");
+}
+@media (prefers-contrast: more) {
+  :root {
+    --label-2: light-dark(rgb(60 60 67 / 85%), rgb(235 235 245 / 85%));
+    --separator: light-dark(rgb(60 60 67 / 70%), rgb(235 235 245 / 50%));
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  width: 18.75rem;
+  margin: 0;
+  padding: 12px;
+  background: var(--background);
+  color: var(--label);
+  font: 0.9375rem / 1.25rem system-ui; /* Arabic would be in Arial with sans-serif behind it. */
+}
+p { margin: 0; overflow-wrap: anywhere; }
+button { border: 0; background: none; color: inherit; font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header { display: flex; align-items: center; min-height: 1.75rem; margin-bottom: 4px; padding-inline: 12px; }
+h1 { margin: 0; color: var(--label-2); font-size: 0.8125rem; font-weight: 400; line-height: 1.125rem; overflow-wrap: anywhere; }
+#back { width: 1.75rem; height: 1.75rem; margin-inline: -8px 4px; padding: 0; border-radius: 8px; color: var(--accent-text); }
+#back::before { content: ""; display: block; width: 1rem; height: 1rem; margin: auto; background: currentColor; mask: var(--back); }
+#back:hover { background: var(--fill-2); }
+header:not(:has(h1:not(:empty))) { display: none; }
+
+main > p { padding: 12px; text-align: center; }
+ul { max-height: 29rem; margin: 0; padding: 0; overflow: auto; border-radius: 14px; background: var(--cell); list-style: none; }
+li { position: relative; }
+li + li::before { content: ""; position: absolute; inset-inline: calc(24px + 1.75rem) 0; border-top: 0.5px solid var(--separator); }
+.pick { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; text-align: start; }
+li:hover .pick { background: var(--fill-2); }
+li .pick:active { background: var(--fill); }
+.pick:focus-visible { border-radius: inherit; outline-offset: -3px; }
+li:first-child { border-start-start-radius: 14px; border-start-end-radius: 14px; }
+li:last-child { border-end-start-radius: 14px; border-end-end-radius: 14px; }
+.pick bdi { flex: 1; min-width: 0; margin-left: 2.5rem; text-align: right; overflow-wrap: anywhere; }
+.pick::after { flex: none; width: 1rem; height: 1rem; background: var(--accent-text); }
+[aria-current] .pick { font-weight: 600; }
+[aria-current] .pick::after { content: ""; mask: var(--check); }
+
+.face { display: grid; flex: none; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: light-dark(hsl(var(--hue) 42% 90%), hsl(var(--hue) 24% 32%)); color: light-dark(hsl(var(--hue) 60% 27%), hsl(var(--hue) 60% 86%)); font-size: 0.8125rem; font-weight: 600; }
+.add { color: var(--accent-text); }
+.add .face { background: var(--fill-2); }
+.add .face::before { content: ""; width: 0.875rem; height: 0.875rem; background: var(--accent-text); mask: var(--plus); }
+
+.edit { position: absolute; inset-block: 0; inset-inline-end: 0; padding: 0 12px; color: var(--accent-text); font-size: 0.8125rem; opacity: 0; }
+[aria-current] .edit { inset-inline-end: calc(12px + 1rem); }
+li:hover .edit, .edit:focus-visible { opacity: 1; }
+.edit:focus-visible { border-radius: 10px; outline-offset: -5px; }
+
+form { display: grid; gap: 8px; }
+form p { padding: 0 12px; }
+input { min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--cell); color: inherit; font: inherit; text-align: right; }
+input::placeholder { color: var(--label-2); }
+input:focus-visible { outline-width: 2px; outline-offset: 0; }
+form button { min-height: 40px; padding: 8px 12px; border-radius: 10px; background: var(--fill-2); color: var(--accent-text); }
+form button:active { background: var(--fill); }
+form .main { background: var(--accent-fill); color: #fff; font-weight: 600; }
+form .main:active { background: var(--accent-fill); opacity: 0.85; }
+form .danger { color: var(--red-text); }
+.ask { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+.ask p { grid-column: 1 / -1; }
+
+.note, #message { color: var(--label-2); font-size: 0.8125rem; line-height: 1.125rem; }
+#message { margin: 8px 12px 0; }
+#message.error { color: var(--red-text); }
+#message:empty { display: none; }
+
+/* The wheel of macOS. */
+.busy .pick::after, #view:empty::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: conic-gradient(transparent, var(--label));
+  mask: repeating-conic-gradient(from -8deg, black 0 16deg, transparent 0 45deg) intersect, radial-gradient(transparent 32%, black 34% 68%, transparent 70%);
+  animation: turn 0.8s steps(8) infinite;
+}
+#view:empty::after { display: block; margin: 12px auto; }
+@keyframes turn { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) {
+  .busy .pick::after, #view:empty::after { animation: fade 1s infinite alternate; }
+  @keyframes fade { to { opacity: 0.3; } }
+}

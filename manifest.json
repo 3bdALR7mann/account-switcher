@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "مبدّل الحسابات",
+  "description": "بدّل بين حساباتك في نفس الموقع بدون تسجيل خروج.",
+  "version": "2.0.0",
+  "minimum_chrome_version": "140",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArx6f+RNGlQ5HVYcsp8EdP3kfyiTDW4mbmk4Ng/XAyHwhFHLZMXeNPX0BoPcHwrLPXKCrrzC8PY6P5s2699cuDTyZ6Yzov0zr5fqmqaiZzllEVY+oXEWmWlxYymeg0cMhc/2I0q2qn7BO19wPTjA6H9ldCrwQ5473B/0cnb5rYyMh9d6sr7K8+u/dqy0SsfI3f8kxMpy6li/uzCZ8fCFqjWyAnm5wEsi3biK4gTOGNKKmiB0Hd6puxrPoSUKmm/pm4+otOQ1jRh3lIRLEXYaS/vr4vm3QGnNMxrK5reQ8jz+JqJ9ivk17wUOyURYcMjjp4VNw0JvNg2ab+RxvI1n6FQIDAQAB",
+  "incognito": "not_allowed",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "مبدّل الحسابات" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["alarms", "browsingData", "cookies", "declarativeNetRequest", "scripting", "storage", "unlimitedStorage", "webNavigation", "webRequest"],
+  "host_permissions": ["*://*/*"]
+}
